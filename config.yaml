@@ -1,0 +1,99 @@
+# device: "cuda" | "cpu"
+device: cuda
+debug: false
+
+# Random seed for reproducibility
+random_seed: 42
+
+# Number of communication rounds
+rounds: 30
+
+# Number of clients
+users: 300
+
+# Fraction of participating clients per round
+part_rate: 1.0
+
+# Graph topology settings
+# regular: use d-regular graph and set p to null
+# random: use Erdos-Renyi graph and set d to null
+# ring: use ring topology and set both p and d to null
+topology: regular
+p: null
+d: 5
+graph_name: null
+
+verbose: false
+
+# Use a checkpoint path to resume training, or null to start a new run
+record_path: null
+
+# Learning rate settings
+lr: 0.01
+lr_decay: 0.07
+
+# Momentum settings for the proposed update rule
+# Set global_momentum to 0.0 to disable momentum
+global_momentum: 0.0
+use_nesterov: false
+use_cyclic_boost: false
+
+# Local data size per client for IID partitioning
+local_batch_size: 200
+
+# GPU and memory settings
+gpu_intensive: true
+jac_calc_intensive: false
+deq_intensive: false
+ntk_intensive: true
+jac_batch_size: 50
+
+# Whether all clients share the same initial model weights
+same_init: true
+
+# loss: "ce" | "mse"
+loss: ce
+
+# Candidate evolution steps
+taus:
+- 100
+- 200
+- 300
+- 400
+
+# Projection and distillation settings for the proposed method
+# Enable these options when running the projected/distilled variant
+use_projection: false
+use_distillation: false
+projection_dim: 200
+
+# Distillation schedule settings
+warmup_rounds: 0
+initial_alpha: 1.0
+final_alpha: 1.0
+initial_temp: 1.0
+final_temp: 1.0
+
+# Dataset configurations
+train_data_dir: data/fmnist/train.dat
+test_data_dir: data/fmnist/test.dat
+
+# Leave user_with_data empty for IID partitioning
+# Use a pre-partitioned file path for non-IID partitioning
+user_with_data: ''
+iid: true
+
+datapoint_size:
+- 28
+- 28
+channels: 1
+label_size: 10
+
+# Log and record configurations
+record_dir: ./records/SPARK/train_{}.dat
+log_level: INFO
+log_file: ./records/SPARK/train.log
+
+# Model settings
+model: mlp
+full_weight_dir: ''
