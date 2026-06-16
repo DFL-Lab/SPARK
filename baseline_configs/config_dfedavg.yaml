@@ -1,0 +1,48 @@
+# device: "cuda" | "cpu"
+device: cuda
+debug: false
+algorithm: dfedavg
+random_seed: 42
+
+# SPARK baseline setting: Fashion-MNIST with Dirichlet label skew alpha=0.1.
+rounds: 30
+users: 300
+
+part_rate: 1
+local_update_steps: 20
+lr: 0.1
+sgd_batch_size: 25
+momentum: 0
+
+verbose: false
+record_client_accs: false
+record_path:
+
+topology: "regular"
+static: false
+graph_name:
+p:
+d: 5
+
+local_batch_size: 200
+same_init: true
+loss: "ce"
+
+train_data_dir: data/fmnist/train.dat
+test_data_dir: data/fmnist/test.dat
+user_with_data: "data/user_with_data/fmnist300/a0.1/user_dataidx_map_0.10_0.dat"
+iid: false
+
+datapoint_size:
+- 28
+- 28
+channels: 1
+label_size: 10
+
+record_dir: "records/baselines/dfedavg/fmnist_noiid01_seed42_r30_{}.dat"
+log_level: "INFO"
+log_file: "records/baselines/dfedavg/fmnist_noiid01_seed42_r30_train.log"
+save_every: 10
+
+model: "mlp"
+full_weight_dir: ""

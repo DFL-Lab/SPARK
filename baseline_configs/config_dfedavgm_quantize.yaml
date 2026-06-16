@@ -1,0 +1,49 @@
+device: cuda
+debug: false
+algorithm: dfedavgm
+random_seed: 42
+
+# SPARK baseline setting with DFedAvgM model-delta quantization.
+rounds: 30
+users: 300
+part_rate: 1
+
+local_update_steps: 20
+lr: 0.01
+sgd_batch_size: 50
+momentum: 0.9
+quant_level: 256
+sparsity: 1.0
+
+verbose: false
+record_client_accs: false
+record_path:
+
+topology: "regular"
+static: false
+graph_name:
+p:
+d: 5
+
+local_batch_size: 200
+same_init: true
+loss: "ce"
+
+train_data_dir: data/fmnist/train.dat
+test_data_dir: data/fmnist/test.dat
+user_with_data: "data/user_with_data/fmnist300/a0.1/user_dataidx_map_0.10_0.dat"
+iid: false
+
+datapoint_size:
+- 28
+- 28
+channels: 1
+label_size: 10
+
+record_dir: "records/baselines/dfedavgm_quantize/fmnist_noiid01_seed42_r30_q256_{}.dat"
+log_level: "INFO"
+log_file: "records/baselines/dfedavgm_quantize/fmnist_noiid01_seed42_r30_q256_train.log"
+save_every: 10
+
+model: "mlp"
+full_weight_dir: ""
