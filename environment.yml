@@ -1,0 +1,22 @@
+name: spark
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch
+  - torchvision
+  - numpy
+  - pyyaml
+  - matplotlib
+  - networkx
+  - opt_einsum
+  - torchdiffeq
+  - scikit-learn
+  - scipy
+  - pip
+
+# For GPU runs, install the CUDA build that matches your driver, for example:
+# conda install -n spark pytorch-cuda=11.8 -c pytorch -c nvidia
