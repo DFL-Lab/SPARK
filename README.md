@@ -26,7 +26,8 @@ theoretically characterize the annealed soft-target mechanism. Under high
 heterogeneity, SPARK reaches 85% test accuracy in about 3× fewer communication
 rounds than NTK-based baselines while attaining higher final accuracy across
 heterogeneity levels. We validate SPARK across multiple datasets, network
-topologies, and heterogeneity settings.
+topologies, and heterogeneity settings. Source code is available at
+[anonymous.4open.science/r/spark-repro/README.md](https://anonymous.4open.science/r/spark-repro/README.md).
 
 ## Prerequisites
 
