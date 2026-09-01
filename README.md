@@ -9,7 +9,7 @@ SPARK is a decentralized federated learning method for heterogeneous data. It
 combines stage-wise annealed soft-label regularization, momentum-accelerated
 neural tangent kernel updates, and optional random-projection compression.
 
-![Overview of SPARK](overview.png)
+![Overview of SPARK (revised manuscript)](overview.png)
 
 **Abstract.** Decentralized federated learning (DFL) enables collaborative model
 training without a central server, but converges slowly under statistical
