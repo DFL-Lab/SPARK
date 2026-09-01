@@ -1,31 +1,32 @@
-# SPARK: Communication-Efficient Neural Tangent Kernels for Heterogeneous Decentralized Federated Learning
+# SPARK: Stable Momentum-Accelerated Neural Tangent Kernels for Heterogeneous Decentralized Federated Learning
 
-This repository contains the implementation of **SPARK (Stage-wise Projected
-NTK and Accelerated Regularization)**.
+This repository contains the implementation of **SPARK**, a momentum-accelerated
+neural tangent kernel method for heterogeneous decentralized federated learning.
 
 ## Introduction
 
-SPARK is a decentralized federated learning method for heterogeneous data. It
-combines stage-wise annealed soft-label regularization, momentum-accelerated
-neural tangent kernel updates, and optional random-projection compression.
+SPARK combines momentum acceleration with stage-wise annealed soft-target
+regularization over neighborhood-aggregated data to stabilize accelerated neural
+tangent kernel updates under statistical heterogeneity. Random projection is
+available as an optional Jacobian-compression extension.
 
 ![Overview of SPARK (revised manuscript)](overview.png)
 
 **Abstract.** Decentralized federated learning (DFL) enables collaborative model
-training without a central server, but converges slowly under statistical
+training without a central server, but faces challenges under statistical
 heterogeneity. Recent work has shown that neural tangent kernel (NTK) methods
 achieve faster convergence than gradient-based updates in DFL, while momentum
-has proven effective for accelerating gradient-based FL. However, applying
-momentum to NTK updates can destabilize training under heterogeneous data. We
-propose SPARK, which addresses this instability with a stage-wise annealed
-soft-label regularizer evaluated on neighborhood-aggregated data, so that
-momentum can accelerate NTK updates stably. Under high heterogeneity, SPARK
-converges about 3x faster than baselines and lowers the total communication to a
-target accuracy by up to about 70%, and it attains higher accuracy across
-heterogeneity levels. We further study random projection as an optional
-Jacobian-compression strategy for bandwidth-constrained settings. We validate
-the approach across multiple datasets, network topologies, and heterogeneity
-levels.
+has proven effective for accelerating gradient-based federated learning.
+However, directly applying momentum to NTK updates can lead to unstable training
+under heterogeneous data. We propose SPARK, which combines momentum acceleration
+with stage-wise annealed soft-target regularization over neighborhood-aggregated
+data to mitigate perturbations in accelerated NTK updates. We derive a
+non-convex convergence bound under an inexact-descent condition and
+theoretically characterize the annealed soft-target mechanism. Under high
+heterogeneity, SPARK reaches 85% test accuracy in about 3× fewer communication
+rounds than NTK-based baselines while attaining higher final accuracy across
+heterogeneity levels. We validate SPARK across multiple datasets, network
+topologies, and heterogeneity settings.
 
 ## Prerequisites
 
